@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.duckdb
+calendar.csv
+sales_train_*.csv
+sell_prices.csv
+sample_submission.csv
+orders.csv

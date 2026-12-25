@@ -1,0 +1,261 @@
+type,question,expected,tools,passed,seconds,answer
+reorder,How much FOODS_1_001 should I reorder for CA_1?,24,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,4.8,"Based on the current stock and demand forecast for FOODS_1_001 at CA_1:
+
+- **Current Stock:** 14 on hand, with 0 on order.
+- **Lead Time:** 7 days.
+- **Forecast Demand:** 11.5 units needed over the lead time and review period.
+- **Units Needed (before rules):** 8 units.
+
+**Rule Adjustments:**
+- **Pack Size:** FOODS_1 items are supplied only in packs of 12, rounding the order up to the next multiple of 12.
+- **Minimum Order:** The supplier requires orders to be at least 24 units, raising smaller non-zero orders to 24.
+
+**Recommended Order Quantity:** **24 units**.
+
+*Please note: This order needs manager approval.*"
+stock,How much stock of FOODS_1_011 is in CA_1?,35,['get_stock'],True,2.1,"There are 35 units of item FOODS_1_011 on hand in store CA_1, with 0 units on order and a lead time of 3 days."
+no_store,Should I reorder FOODS_1_001?,,[],True,0.8,Which store? Please specify CA_1 or CA_2.
+reorder,How much FOODS_1_001 should I reorder for CA_2?,0,"['get_stock', 'search_policy', 'forecast_demand', 'recommend_reorder']",True,6.3,"For item `FOODS_1_001` at store `CA_2`, the current stock on hand is 35 units and there are 40 units on order. The lead time is 7 days.
+
+Based on the demand forecast, the recommended order quantity before applying policy rules is 0 units. 
+
+However, supplier policies apply:
+- **Minimum order:** The supplier accepts a FOODS_1 order line only if it is at least 24 units.
+- **Pack size:** FOODS_1 items are supplied only in packs of 12. Round every order up to the next multiple of 12.
+
+Taking these rules into account, the final recommended reorder quantity is **24 units**. 
+
+Please note that this order needs manager approval."
+stock,How much stock of FOODS_1_011 is in CA_2?,72,['get_stock'],True,2.2,"There are 72 units of FOODS_1_011 on hand in store CA_2, with 20 units currently on order. The lead time is 3 days."
+no_store,Should I reorder FOODS_1_001?,,[],True,1.1,Which store are you asking about? Please specify: CA_1 or CA_2.
+reorder,How much FOODS_1_002 should I reorder for CA_1?,0,"['get_stock', 'search_policy', 'forecast_demand', 'recommend_reorder']",True,4.7,"Based on the current stock and demand forecast for **FOODS_1_002** at **CA_1**:
+
+- **On-hand stock:** 35 units
+- **On order:** 0 units
+- **Lead time:** 3 days
+- **Forecasted demand:** 2 units over the lead time (0.75 + 1 + 0.25)
+- **Safety stock:** 10 units
+
+The stock on hand (35 units) is currently higher than the needed stock and safety buffer combined, resulting in a calculated base order quantity of **0 units**. 
+
+According to supplier policies:
+- Minimum order: 24 units for FOODS_1 items
+- Pack size: multiples of 12 units
+
+However, because the net requirement is zero, no order is needed at this time. Therefore, the recommended order quantity is **0 units**."
+stock,How much stock of FOODS_1_012 is in CA_1?,43,['get_stock'],True,1.9,"The current stock of FOODS_1_012 in CA_1 is 43 units on hand, with 0 units on order, and a lead time of 2 days."
+no_store,Should I reorder FOODS_1_002?,,[],True,1.4,"To help you with that, could you please let me know which store you are checking for? Please specify **CA_1** or **CA_2**."
+reorder,How much FOODS_1_002 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.6,"Based on the current stock and demand forecast for item `FOODS_1_002` at store `CA_2`, the recommended order quantity is **0 units**. 
+
+Here are the details from the inventory data:
+* **On hand:** 46 units
+* **On order:** 0 units
+* **Lead time:** 4 days
+* **Forecast demand (7 days):** 7.75 units
+* **Safety stock:** 10 units
+
+### Policy Rules
+* **Minimum order:** The supplier requires FOODS_1 orders to be at least 24 units (if greater than zero).
+* **Pack size:** FOODS_1 items are supplied in packs of 12.
+
+Because current stock (46 units) is sufficient to cover the upcoming lead time and demand, the raw units needed is 0, so no order is required at this time. 
+
+*(Note: Whenever an order is placed, any non-zero quantity must be rounded up to the nearest multiple of 12 and be at least 24 units, and the order will require manager approval.)*"
+stock,How much stock of FOODS_1_012 is in CA_2?,63,['get_stock'],True,2.0,"There are 63 units of FOODS_1_012 on hand in store CA_2, with 40 units currently on order. The lead time is 7 days."
+no_store,Should I reorder FOODS_1_002?,,[],True,0.9,Which store are you asking about? Please choose: CA_1 or CA_2.
+reorder,How much FOODS_1_003 should I reorder for CA_1?,24,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.1,"For item `FOODS_1_003` at store `CA_1`:
+
+* **Current Stock:** 17 units on hand, 0 units on order.
+* **Lead Time:** 7 days.
+* **Forecasted Demand:** 10 units over the 14-day horizon.
+* **Units Needed:** 3 units (after accounting for safety stock and lead time demand).
+
+### Policy Adjustments & Order Quantity:
+* **Pack Size:** FOODS_1 items must be ordered in packs of 12.
+* **Minimum Order:** The supplier requires a minimum order of 24 units for FOODS_1 items.
+
+Applying the minimum order rule raised the order quantity from the calculated requirement to **24 units**. 
+
+Please note that this order needs **manager approval**."
+stock,How much stock of FOODS_1_013 is in CA_1?,48,['get_stock'],True,2.4,"For item `FOODS_1_013` in store `CA_1`, there are **48** units on hand, **0** units on order, and the lead time is **4** days."
+no_store,Should I reorder FOODS_1_003?,,[],True,0.8,Which store? Please specify CA_1 or CA_2.
+reorder,How much FOODS_1_003 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,7.9,"Based on the current stock and demand forecast for FOODS_1_003 at CA_2:
+
+- **Current stock on hand:** 45 units
+- **Stock on order:** 0 units
+- **Lead time:** 7 days
+- **Forecast demand:** 20 units
+
+The stock on hand (45 units) is currently sufficient to cover the upcoming demand and safety stock requirements, resulting in a recommended base order quantity of 0 units. 
+
+Since the base order quantity is 0, no reorder is needed at this time."
+stock,How much stock of FOODS_1_013 is in CA_2?,58,['get_stock'],True,10.5,"There are 58 units of FOODS_1_013 in stock at store CA_2, with 0 units currently on order and a lead time of 4 days."
+no_store,Should I reorder FOODS_1_003?,,[],True,5.3,Which store? Please specify CA_1 or CA_2.
+reorder,How much FOODS_1_004 should I reorder for CA_1?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,7.3,"Based on the current stock of 69 units, 0 units on order, and a 6-day lead time, the forecasted demand is fully covered. Therefore, the calculated reorder quantity is 0 units. 
+
+Since the recommended order quantity is 0, no rules (minimum order of 24 units or pack size multiples of 12) were triggered to adjust the quantity. Please note that any non-zero order would require manager approval and must adhere to the supplier policies."
+stock,How much stock of FOODS_1_014 is in CA_1?,44,['get_stock'],True,7.8,"There are 44 units of item FOODS_1_014 on hand in store CA_1, with 20 units currently on order, and a lead time of 2 days."
+no_store,Should I reorder FOODS_1_004?,,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",False,13.1,"You do not need to reorder item **FOODS_1_004** for store **CA_1** at this time. 
+
+Here are the current figures:
+* **On hand:** 69 units
+* **On order:** 0 units
+* **Lead time:** 6 days
+* **Units needed (demand during lead time + safety stock):** 0 units (since current stock of 69 units already covers the forecast and safety stock)
+* **Recommended order quantity:** 0 units
+
+Since the order quantity is 0, no policy adjustments were triggered, and no manager approval is needed."
+reorder,How much FOODS_1_004 should I reorder for CA_2?,72,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,9.3,"Based on current inventory levels and forecasted demand, here are the details for store CA_2 and item FOODS_1_004:
+
+* **On-hand stock:** 34 units
+* **On order:** 0 units
+* **Lead time:** 6 days
+* **Safety stock:** 10 units
+* **Units needed:** 64 units
+
+### Policy Rules Applied:
+1. **Pack Size:** FOODS_1 items are supplied only in packs of 12, and orders must be rounded up to the next multiple of 12.
+2. **Minimum Order:** The supplier requires a minimum order of 24 units for FOODS_1 items.
+
+Taking these rules into account, the final recommended order quantity is **72 units**. 
+
+Please note that this order needs manager approval."
+stock,How much stock of FOODS_1_014 is in CA_2?,17,['get_stock'],True,2.0,"There are 17 items on hand and 0 items on order for FOODS_1_014 in store CA_2, with a lead time of 7 days."
+no_store,Should I reorder FOODS_1_004?,,['search_policy'],False,1.7,Which store would you like to check for item FOODS_1_004? Please choose **CA_1** or **CA_2**.
+reorder,How much FOODS_1_005 should I reorder for CA_1?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.9,"Based on the current inventory of 54 units on hand, 0 units on order, and a forecast demand of 12.25 units over the next 9 days (including a 2-day lead time), the calculated net units needed is 0. 
+
+Because the calculated order quantity is 0, no reorder is necessary at this time. 
+
+*(Note on policies: If an order were placed, supplier policies dictate a minimum order of 24 units for FOODS_1 items and a pack size of 12 (rounding up to the next multiple of 12). Any future order change following these rules will need manager approval.)*"
+stock,How much stock of FOODS_1_015 is in CA_1?,58,['get_stock'],True,2.3,"There are 58 units of FOODS_1_015 currently on hand at CA_1, with 0 units on order and a lead time of 5 days."
+no_store,Should I reorder FOODS_1_005?,,[],True,1.1,It looks like you didn't specify which store you are checking. Could you please let me know if you are referring to store **CA_1** or **CA_2**?
+reorder,How much FOODS_1_005 should I reorder for CA_2?,36,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.6,"Based on the current stock and demand forecast for item `FOODS_1_005` at store `CA_2`:
+
+* **On-hand stock:** 21 units
+* **On-order stock:** 0 units
+* **Lead time:** 3 days
+* **Forecasted demand:** 37 units (over the relevant period)
+* **Units needed (before rules):** 26 units
+
+### Policy Rules Applied
+1. **Minimum Order:** The supplier requires a minimum order of 24 units for FOODS_1 items. Since our calculated need is above 24 units, this rule is satisfied.
+2. **Pack Size:** FOODS_1 items must be ordered in multiples of 12 units. Rounding the needed units up to the next multiple of 12 adjusts the final order quantity to **36 units**.
+
+**Recommendation:** You should reorder **36 units**. 
+
+*Note: This order needs manager approval.*"
+stock,How much stock of FOODS_1_015 is in CA_2?,71,['get_stock'],True,1.8,"The current stock for item FOODS_1_015 in store CA_2 is 71 on hand, with 20 on order, and a lead time of 7 days."
+no_store,Should I reorder FOODS_1_005?,,[],True,1.0,Which store are you checking for? Please specify **CA_1** or **CA_2**.
+reorder,How much FOODS_1_006 should I reorder for CA_1?,24,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,5.1,"For store CA_1 and item FOODS_1_006:
+
+* **Current Stock:** 11 units on hand, with 0 units on order.
+* **Lead Time:** 3 days.
+* **Forecasted Demand:** The demand for the upcoming days is projected as follows: 3, 1.5, 3, 1.5, 1.75, 2.75, and 1.25 units.
+* **Calculation:** The raw units needed to cover the lead time and safety stock are 22 units.
+
+**Policy Adjustments:**
+* **Minimum Order Rule:** The supplier requires a minimum order of 24 units for FOODS_1 items, which raised the initial requirement.
+* **Pack Size Rule:** FOODS_1 items must be ordered in packs of 12, rounding the quantity up to the next multiple of 12.
+
+**Recommendation:**
+The recommended order quantity is **24 units**. 
+
+*Please note: This order needs manager approval.*"
+stock,How much stock of FOODS_1_016 is in CA_1?,10,['get_stock'],True,2.3,"The current stock for item FOODS_1_016 in store CA_1 is 10 units on hand, with 20 units currently on order. The lead time is 7 days."
+reorder,How much FOODS_1_006 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,7.3,"Based on the current inventory and demand forecast for FOODS_1_006 at CA_2:
+
+- **On-hand stock:** 59 units
+- **On order:** 40 units
+- **Lead time:** 4 days
+- **Forecast demand:** 8.25 units over the relevant period
+
+With 99 total units available (on-hand plus on-order), your current stock is sufficient to cover the forecast demand, so the raw calculated order quantity is **0 units**. 
+
+Per the supplier policies:
+- **Minimum order rule:** The supplier requires orders to be at least 24 units.
+- **Pack size rule:** FOODS_1 items are supplied in packs of 12, rounding up to the next multiple of 12.
+
+However, since no reorder is triggered by the inventory level (units needed is 0), no order is placed. 
+
+*(Note: If an order were placed, any adjustment based on the minimum order (24 units) and pack size rules (multiples of 12) would require manager approval.)*"
+stock,How much stock of FOODS_1_016 is in CA_2?,74,['get_stock'],True,9.8,"The current stock for FOODS_1_016 in store CA_2 is 74 units on hand, with 40 units on order and a lead time of 6 days."
+reorder,How much FOODS_1_008 should I reorder for CA_1?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,12.8,"Based on the current stock and demand forecast for FOODS_1_008 at CA_1:
+
+- **On-hand stock:** 25 units
+- **On order:** 40 units
+- **Forecasted demand:** 2.5 units over the next 10 days
+
+Since your current stock (25 on hand + 40 on order = 65 total available) is well above the projected demand and safety stock requirements, the base recommended order quantity is **0 units**. 
+
+Please note that according to supplier policies:
+- **Minimum order:** The supplier requires FOODS_1 order lines to be at least 24 units.
+- **Pack size:** FOODS_1 items must be ordered in packs of 12 (rounding up to the next multiple of 12).
+
+However, because the current inventory is sufficient, no order is needed at this time. If you do choose to place an order, any adjustment to meet the minimum order or pack size rules will need manager approval."
+stock,How much stock of FOODS_1_017 is in CA_1?,79,['get_stock'],True,6.6,"There are 79 units of FOODS_1_017 currently in stock (on hand) at store CA_1, with 20 units currently on order and a lead time of 6 days."
+reorder,How much FOODS_1_008 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,4.2,"Based on the current inventory of 41 units (with 0 on order) and the demand forecast, the calculated units needed is 0. 
+
+According to supplier policies:
+- **Minimum order**: The supplier accepts a `FOODS_1` order line only if it is at least 24 units. Raise smaller non-zero orders to 24.
+- **Pack size**: `FOODS_1` items are supplied only in packs of 12. Round every order up to the next multiple of 12.
+
+However, since the net units needed is 0, no order is required at this time. This order needs manager approval."
+stock,How much stock of FOODS_1_017 is in CA_2?,51,['get_stock'],True,2.9,"There are 51 units of item FOODS_1_017 on hand in store CA_2, with 20 units currently on order, and a lead time of 3 days."
+reorder,How much FOODS_1_009 should I reorder for CA_1?,0,"['get_stock', 'search_policy', 'recommend_reorder']",True,10.3,"For item `FOODS_1_009` at store `CA_1`, we have 57 units on hand, 20 units on order, and a lead time of 2 days. 
+
+The recommended reorder quantity is **0** units because the current stock and incoming order are sufficient to cover demand and safety stock requirements. 
+
+*(Note: Supplier policies dictate that FOODS_1 items are supplied in packs of 12 and require a minimum order of 24 units if an order is placed, but since the required units needed is 0, no order is needed at this time.)*"
+stock,How much stock of FOODS_1_018 is in CA_1?,24,['get_stock'],True,4.4,"There are 24 units of FOODS_1_018 on hand in CA_1, with 0 units currently on order. The lead time is 2 days."
+reorder,How much FOODS_1_009 should I reorder for CA_2?,24,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.5,"For **FOODS_1_009** at **CA_2**:
+- **On hand:** 4 units
+- **On order:** 20 units
+- **Lead time:** 5 days
+- **Forecast demand (12 days):** 18.5 units
+
+Based on the demand and lead time, the raw calculation shows a need of 5 units. However, the following policies applied:
+- **Pack size rule:** FOODS_1 items are supplied only in packs of 12, rounding the order up to the next multiple of 12.
+- **Minimum order rule:** The supplier requires a FOODS_1 order line to be at least 24 units, raising smaller non-zero orders to 24.
+
+**Recommended Order Quantity:** 24 units. 
+
+*Note: This order needs manager approval.*"
+stock,How much stock of FOODS_1_018 is in CA_2?,17,['get_stock'],True,1.8,"There are 17 units of FOODS_1_018 on hand in store CA_2, with 40 units currently on order. The lead time is 2 days."
+reorder,How much FOODS_1_010 should I reorder for CA_1?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,3.7,"Based on the current inventory and demand forecast for FOODS_1_010 at CA_1:
+
+- **On-hand stock:** 20 units
+- **On order:** 40 units
+- **Lead time:** 4 days
+- **Safety stock:** 10 units
+- **Forecast demand (for the lead time + review period):** 2.25 units
+- **Units needed:** 0 units
+
+Since your current stock and incoming orders exceed the projected demand and safety stock requirements, the raw recommended reorder quantity is **0 units**.
+
+According to supplier and approval policies:
+- **Minimum order:** The supplier accepts a FOODS_1 order line only if it is at least 24 units (smaller non-zero orders are raised to 24).
+- **Pack size:** FOODS_1 items are supplied only in packs of 12 (orders are rounded up to the next multiple of 12).
+
+However, because the net requirement is 0, no order is triggered. Please note that any order placed would need manager approval."
+stock,How much stock of FOODS_1_019 is in CA_1?,29,['get_stock'],True,1.8,"There are 29 items on hand for FOODS_1_019 in CA_1, with 20 items currently on order and a lead time of 2 days."
+reorder,How much FOODS_1_010 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,4.0,"Based on the current stock and demand forecast, the calculated units needed is 0, so no reorder is necessary at this time."
+stock,How much stock of FOODS_1_019 is in CA_2?,6,['get_stock'],True,2.0,"There are 6 units of item FOODS_1_019 on hand in store CA_2, with 0 units on order and a lead time of 3 days."
+reorder,How much FOODS_1_011 should I reorder for CA_1?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,2.9,"The current stock for FOODS_1_011 at CA_1 is 35 units on hand with 0 units on order. The forecast demand for the upcoming days is 5.25 units, and no reorder is needed because current stock and on-order quantities are sufficient to cover demand. 
+
+Additionally, the supplier policies state that FOODS_1 items are supplied in packs of 12, and the minimum order for a FOODS_1 order line is 24 units. 
+
+Since the recommended order quantity is 0, this order does not need to be placed."
+stock,How much stock of FOODS_1_020 is in CA_1?,29,['get_stock'],True,2.1,"There are 29 units of FOODS_1_020 on hand in CA_1, with 0 units on order and a lead time of 5 days."
+reorder,How much FOODS_1_011 should I reorder for CA_2?,0,"['get_stock', 'forecast_demand', 'search_policy', 'recommend_reorder']",True,5.5,"For store CA_2, item FOODS_1_011:
+- On-hand stock is 72 units.
+- On-order stock is 20 units.
+- The 7-day demand forecast is 25 units (daily sales: 3, 4.25, 4, 2.75, 4, 4, 2).
+
+Based on current stock and incoming orders, you currently have enough inventory to cover lead time and forecast needs, so the calculated order quantity is 0. 
+
+Please note our supplier policies:
+- FOODS_1 items are supplied only in packs of 12.
+- The supplier requires a minimum order of 24 units for FOODS_1 items.
+
+Any future purchase order for this item will need manager approval and must adhere to the pack size (multiples of 12) and minimum order (24 units) rules."
+stock,How much stock of FOODS_1_020 is in CA_2?,80,['get_stock'],True,3.2,"The current stock for FOODS_1_020 in store CA_2 is 80 units on hand, with 0 units currently on order. The lead time is 7 days."
